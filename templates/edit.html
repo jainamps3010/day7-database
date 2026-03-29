@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">📚 Student DB</div>
+        <a href="/" class="btn-nav">← Back</a>
+    </nav>
+
+    <div class="section">
+        <h2>Edit Student ✏️</h2>
+
+        <form action="/edit/{{ student.id }}" method="POST" class="form">
+
+            <label>Full Name</label>
+            <input type="text" name="name" 
+                   value="{{ student.name }}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" 
+                   value="{{ student.email }}" required>
+
+            <label>Age</label>
+            <input type="number" name="age" 
+                   value="{{ student.age }}" required>
+
+            <label>Course</label>
+            <select name="course">
+                <option value="Computer Science" 
+                    {% if student.course == "Computer Science" %}selected{% endif %}>
+                    💻 Computer Science
+                </option>
+                <option value="Data Science"
+                    {% if student.course == "Data Science" %}selected{% endif %}>
+                    📊 Data Science
+                </option>
+                <option value="Web Development"
+                    {% if student.course == "Web Development" %}selected{% endif %}>
+                    🌐 Web Development
+                </option>
+                <option value="Cybersecurity"
+                    {% if student.course == "Cybersecurity" %}selected{% endif %}>
+                    🔒 Cybersecurity
+                </option>
+            </select>
+
+            <button type="submit" class="btn">Save Changes ✅</button>
+
+        </form>
+    </div>
+
+    <footer>
+        <p>Built with Flask + SQLite 🐍</p>
+    </footer>
+
+</body>
+</html>
